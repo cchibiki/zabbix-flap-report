@@ -1,0 +1,114 @@
+[
+  {
+    "trigger_id": "10001",
+    "host": "web-01",
+    "name": "High CPU utilization (>85%)",
+    "severity": 3,
+    "started_at": 1796954400,
+    "recovered_at": 1796954640
+  },
+  {
+    "trigger_id": "10001",
+    "host": "web-01",
+    "name": "High CPU utilization (>85%)",
+    "severity": 3,
+    "started_at": 1796972400,
+    "recovered_at": 1796972760
+  },
+  {
+    "trigger_id": "10001",
+    "host": "web-01",
+    "name": "High CPU utilization (>85%)",
+    "severity": 3,
+    "started_at": 1797015600,
+    "recovered_at": 1797015900
+  },
+  {
+    "trigger_id": "10001",
+    "host": "web-01",
+    "name": "High CPU utilization (>85%)",
+    "severity": 3,
+    "started_at": 1797058800,
+    "recovered_at": 1797059280
+  },
+  {
+    "trigger_id": "10001",
+    "host": "web-01",
+    "name": "High CPU utilization (>85%)",
+    "severity": 3,
+    "started_at": 1797123600,
+    "recovered_at": 1797123780
+  },
+  {
+    "trigger_id": "10001",
+    "host": "web-01",
+    "name": "High CPU utilization (>85%)",
+    "severity": 3,
+    "started_at": 1797188400,
+    "recovered_at": 1797188700
+  },
+  {
+    "trigger_id": "10002",
+    "host": "api-02",
+    "name": "HTTP 5xx error rate spike",
+    "severity": 4,
+    "started_at": 1796990400,
+    "recovered_at": 1796990520
+  },
+  {
+    "trigger_id": "10002",
+    "host": "api-02",
+    "name": "HTTP 5xx error rate spike",
+    "severity": 4,
+    "started_at": 1797033600,
+    "recovered_at": 1797033780
+  },
+  {
+    "trigger_id": "10002",
+    "host": "api-02",
+    "name": "HTTP 5xx error rate spike",
+    "severity": 4,
+    "started_at": 1797076800,
+    "recovered_at": 1797077040
+  },
+  {
+    "trigger_id": "10002",
+    "host": "api-02",
+    "name": "HTTP 5xx error rate spike",
+    "severity": 4,
+    "started_at": 1797141600,
+    "recovered_at": 1797141720
+  },
+  {
+    "trigger_id": "10002",
+    "host": "api-02",
+    "name": "HTTP 5xx error rate spike",
+    "severity": 4,
+    "started_at": 1797206400,
+    "recovered_at": 1797206760
+  },
+  {
+    "trigger_id": "10003",
+    "host": "db-01",
+    "name": "PostgreSQL replication lag > 60s",
+    "severity": 4,
+    "started_at": 1797001200,
+    "recovered_at": 1797017400
+  },
+  {
+    "trigger_id": "10004",
+    "host": "cache-01",
+    "name": "Redis memory usage > 90%",
+    "severity": 4,
+    "started_at": 1797210000,
+    "recovered_at": null
+  },
+  {
+    "trigger_id": "10005",
+    "host": "worker-01",
+    "name": "Queue worker restart detected",
+    "severity": 2,
+    "started_at": 1797100000,
+    "recovered_at": 1797100720
+  }
+]
