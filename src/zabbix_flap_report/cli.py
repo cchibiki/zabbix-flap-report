@@ -189,7 +189,11 @@ def main(argv: Sequence[str] | None = None) -> int:
     )
     rendered = render_json(report) if args.format == "json" else render_markdown(report)
     if args.output:
-        Path(args.output).write_text(rendered, encoding="utf-8")
+        try:
+            Path(args.output).write_text(rendered, encoding="utf-8")
+        except OSError as exc:
+            print(f"Error: 无法写入输出文件 {args.output}：{exc}", file=sys.stderr)
+            return 1
     else:
         sys.stdout.write(rendered)
     return 0

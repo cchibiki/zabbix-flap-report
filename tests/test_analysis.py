@@ -214,3 +214,30 @@ def test_cli_live_mode_errors_hide_token(
     cap = capsys.readouterr()
     assert cap.err.strip() != ""
     assert SECRET_TOKEN not in cap.out and SECRET_TOKEN not in cap.err
+
+
+def test_median_threshold_uses_unrounded_value() -> None:
+    # Median is 30.04 minutes: displays as 30.0, but must not count as <= 30.
+    events = [
+        {
+            "trigger_id": "99",
+            "host": "edge-01",
+            "name": "Edge Case",
+            "severity": 3,
+            "started_at": BASE_TS + i * 7200,
+            "recovered_at": BASE_TS + i * 7200 + 30.04 * 60,
+        }
+        for i in range(3)
+    ]
+    item = analyze_events(events, min_count=3, max_median_minutes=30)["items"][0]
+    assert item["median_duration_minutes"] == 30.0
+    assert item["is_flapping"] is False
+
+
+def test_cli_output_write_failure_is_reported(
+    capsys: pytest.CaptureFixture[str], tmp_path: Path
+) -> None:
+    # Writing to a directory raises OSError; CLI should report it, not traceback.
+    assert main(["--demo", "--output", str(tmp_path)]) == 1
+    err = capsys.readouterr().err
+    assert "无法写入输出文件" in err

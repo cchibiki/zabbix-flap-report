@@ -62,9 +62,10 @@ def analyze_events(
             max(0.0, (starts[i] - starts[i - 1]) / 60.0) for i in range(1, len(starts))
         ]
         count = len(ordered)
-        median_min = round(median(durations), 1) if durations else None
+        median_raw = median(durations) if durations else None
+        median_min = round(median_raw, 1) if median_raw is not None else None
         severity = max(int(e.get("severity", 0)) for e in ordered)
-        is_flapping = count >= min_count and median_min is not None and median_min <= max_median_minutes
+        is_flapping = count >= min_count and median_raw is not None and median_raw <= max_median_minutes
         latest = ordered[-1]
         items.append({
             "trigger_id": tid,
